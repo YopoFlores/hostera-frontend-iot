@@ -5,7 +5,7 @@
  */
 export const environment = {
   production: true,
-  hosteraApiUrl: 'https://hostera-platform-api.onrender.com/api/v1',
+  hosteraApiUrl: 'https://hostera-platform-iot.onrender.com/api/v1',
   demoApiEnabled: false,
   propertiesEndpointPath: '/properties',
   inventoryItemsEndpointPath: '/inventory-items',
@@ -20,6 +20,10 @@ export const environment = {
   accessEventsEndpointPath: '/access-events',
   ratePlansEndpointPath: '/rate-plans',
   dailyRatesEndpointPath: '/daily-rates',
+  /** Monitoring endpoints: IoT devices, incidents, and notifications. */
+  iotDevicesEndpointPath: '/iot-devices',
+  incidentsEndpointPath: '/incidents',
+  notificationsEndpointPath: '/notifications',
   /** IAM endpoints of the Spring Boot RESTful API (sign-up and sign-in with JWT). */
   usersEndpointPath: '/users',
   tokensEndpointPath: '/tokens',

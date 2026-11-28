@@ -1,13 +1,13 @@
 {
   "name": "hostera-frontend",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href /hostera-frontend/",
+    "build:pages": "ng build --configuration production --base-href /hostera-frontend-iot/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier \"{src,server}/**/*\" --write --ignore-unknown",
