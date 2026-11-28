@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-11-28
+
+### Added
+
+- Monitoring bounded context with the **Smart monitoring** view (`/monitoring`): the IoT devices of the property with their last reading, a simulator that sends readings as the physical sensors would, the incidents that the API opens after analyzing them, with the Attend and Resolve actions, and the notifications of each team. The view follows the sense, analyze and act cycle and refreshes every 10 seconds.
+- Endpoint paths `iotDevicesEndpointPath`, `incidentsEndpointPath` and `notificationsEndpointPath`, and the `smart-shelf-count` stock adjustment reason.
+
+### Changed
+
+- This copy is published at `/hostera-frontend-iot/` and reads the API copy with smart monitoring, `https://hostera-platform-iot.onrender.com/api/v1`.
+
 ## [0.6.0] - 2026-11-14
 
 ### Changed

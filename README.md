@@ -53,7 +53,7 @@ Open the URL that the Angular CLI prints, normally `http://localhost:4200`.
 | `npm run build`        | Build the SPA for production into `dist/browser/`.   |
 | `npm run watch`        | Rebuild the SPA in development mode on every change. |
 | `npm test`             | Run the unit tests with Karma.                       |
-| `npm run build:pages`  | Build the SPA for GitHub Pages under `/hostera-frontend/`. |
+| `npm run build:pages`  | Build the SPA for GitHub Pages under `/hostera-frontend-iot/`. |
 | `npm run format`       | Format `src/` and `server/` with Prettier.           |
 | `npm run format:check` | Verify formatting without modifying files.           |
 | `npm run server:start` | Rebuild the mock database and start JSON Server.     |
