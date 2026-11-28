@@ -36,7 +36,8 @@
     "operational-consumption": "Operational consumption",
     "damaged-or-expired": "Damaged or expired",
     "lost-item": "Lost item",
-    "internal-transfer": "Internal transfer"
+    "internal-transfer": "Internal transfer",
+    "smart-shelf-count": "Smart shelf count"
   },
   "errors": {
     "connection": "The mock API is unavailable. Start the server and try again.",

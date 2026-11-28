@@ -36,7 +36,8 @@
     "operational-consumption": "Consumo operativo",
     "damaged-or-expired": "Dañado o vencido",
     "lost-item": "Artículo perdido",
-    "internal-transfer": "Traslado interno"
+    "internal-transfer": "Traslado interno",
+    "smart-shelf-count": "Conteo del estante inteligente"
   },
   "errors": {
     "connection": "La API de demostración no está disponible. Inicia el servidor y reintenta.",
