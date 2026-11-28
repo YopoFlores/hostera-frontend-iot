@@ -63,6 +63,7 @@ export const localeNamespaces: Record<string, string[]> = {
     'room-status-card',
     'booking-search',
   ],
+  monitoring: ['monitoring-terms', 'monitoring-layout', 'monitoring-dashboard'],
   rooms: [
     'rooms-terms',
     'rooms-layout',

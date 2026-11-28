@@ -1,0 +1,8 @@
+{
+  "title": "Monitoreo inteligente",
+  "property": "Propiedad activa",
+  "loading": "Cargando los sensores…",
+  "retry": "Reintentar",
+  "connection": "No se pudieron cargar los datos del monitoreo. Revisa la conexión con la API.",
+  "no-properties": "Todavía no hay propiedades para monitorear."
+}

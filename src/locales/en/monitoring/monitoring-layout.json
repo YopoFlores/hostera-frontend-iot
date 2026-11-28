@@ -1,0 +1,8 @@
+{
+  "title": "Smart monitoring",
+  "property": "Active property",
+  "loading": "Loading the sensors…",
+  "retry": "Try again",
+  "connection": "The monitoring data could not be loaded. Check the connection with the API.",
+  "no-properties": "There are no properties to monitor yet."
+}

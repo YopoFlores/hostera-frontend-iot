@@ -1,0 +1,61 @@
+{
+  "refresh": "Actualizar",
+  "refresh-hint": "El panel también se actualiza cada 10 segundos",
+  "cycle": {
+    "sense": {
+      "title": "Sentir",
+      "text": "Los sensores IoT de las habitaciones y de los estantes del almacén envían sus lecturas, firmadas con su propia clave."
+    },
+    "analyze": {
+      "title": "Analizar",
+      "text": "La API aplica las reglas de negocio de cada dispositivo y genera un evento de dominio cuando un valor sale de su rango seguro."
+    },
+    "act": {
+      "title": "Actuar",
+      "text": "Se abre una incidencia, se notifica al equipo correcto, una habitación con agua sale de venta y el stock se actualiza."
+    }
+  },
+  "kpis": {
+    "active": "incidencias activas",
+    "critical": "críticas",
+    "alerting": "dispositivos en alerta",
+    "unread": "notificaciones sin leer"
+  },
+  "devices": "Dispositivos",
+  "no-devices": "Esta propiedad todavía no tiene dispositivos IoT.",
+  "simulate": "Simular una lectura",
+  "units-on-shelf": "unidades en el estante",
+  "weigh": "Pesar",
+  "presets": {
+    "normal": "22 °C",
+    "hot": "29 °C",
+    "very-hot": "33 °C",
+    "humid": "Humedad 85 %",
+    "dry-air": "Humedad 50 %",
+    "dry": "Seco",
+    "wet": "Agua"
+  },
+  "reading-sent": "Lectura enviada",
+  "incident-opened": "La API abrió una incidencia y notificó al equipo.",
+  "analyzed": "La API analizó la lectura.",
+  "reading-failed": "No se pudo enviar la lectura",
+  "notifications": "Notificaciones",
+  "no-notifications": "Todavía no hay notificaciones.",
+  "mark-all-read": "Marcar todas como leídas",
+  "incidents": "Incidencias",
+  "show-resolved": "Ver resueltas",
+  "only-active": "Solo activas",
+  "no-incidents": "Todo en orden: no hay incidencias activas.",
+  "room-blocked": "Habitación fuera de venta",
+  "opened": "Abierta {moment}",
+  "occurrences": "{count} lecturas | {count} lectura | {count} lecturas",
+  "resolved-automatically": "se cerró sola {moment}",
+  "resolved-by-staff": "resuelta por el personal {moment}",
+  "sensor-detail": "Detalle enviado por el sensor",
+  "acknowledge": "Atender",
+  "resolve": "Resolver",
+  "resolution-note": "Resuelta por el personal desde Hostera",
+  "resolved": "Incidencia resuelta",
+  "room-released": "La habitación volvió a estar a la venta.",
+  "action-failed": "No se pudo completar la acción"
+}

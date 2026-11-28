@@ -1,0 +1,46 @@
+{
+  "room": "Room {number}",
+  "kinds": {
+    "room-climate": "Climate sensor",
+    "water-leak": "Leak sensor",
+    "smart-shelf": "Smart shelf"
+  },
+  "leak-states": {
+    "dry": "Dry",
+    "wet": "Water detected"
+  },
+  "shelf-reading": "{units} units ({grams} g)",
+  "comfort-range": "Comfort range {min}–{max} °C, humidity up to {humidity} %",
+  "leak-rule": "Any water on the floor is critical",
+  "calibration": "{unit} g per unit, {tare} g empty shelf",
+  "device-states": {
+    "normal": "Normal",
+    "alerting": "Alert",
+    "inactive": "Inactive"
+  },
+  "titles": {
+    "water-leak": "Water detected in room {room}",
+    "room-climate": "Room {room} climate out of range",
+    "low-stock": "Low stock of {item}",
+    "out-of-stock": "{item} out of stock"
+  },
+  "severities": {
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "statuses": {
+    "open": "Open",
+    "acknowledged": "In progress",
+    "resolved": "Resolved"
+  },
+  "audiences": {
+    "maintenance": "Maintenance",
+    "front-desk": "Front desk",
+    "storekeeper": "Storekeeper"
+  },
+  "notification-kinds": {
+    "incident-opened": "New incident: {title}",
+    "incident-escalated": "Now critical: {title}",
+    "incident-resolved": "Resolved: {title}"
+  }
+}

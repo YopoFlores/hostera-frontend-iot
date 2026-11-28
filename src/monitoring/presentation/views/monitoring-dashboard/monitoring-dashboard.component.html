@@ -1,0 +1,256 @@
+<app-monitoring-layout>
+  <button
+    layoutActions
+    mat-stroked-button
+    (click)="store.fetchMonitoring()"
+    [matTooltip]="i18n.t('monitoring.monitoring-dashboard.refresh-hint')"
+  >
+    <mat-icon>refresh</mat-icon>
+    {{ i18n.t('monitoring.monitoring-dashboard.refresh') }}
+  </button>
+
+  <ng-template layoutBody>
+    <section class="flex flex-column gap-4">
+      <ol class="list-none m-0 p-0 grid">
+        @for (step of ['sense', 'analyze', 'act']; track step; let index = $index) {
+          <li class="col-12 md:col-4">
+            <div class="h-full flex gap-3 p-3 surface-card border-1 surface-border border-round-xl">
+              <mat-icon class="text-primary" aria-hidden="true">{{
+                ['sensors', 'rule', 'notifications_active'][index]
+              }}</mat-icon>
+              <div class="flex flex-column gap-1">
+                <span class="font-semibold"
+                  >{{ index + 1 }}. {{ i18n.t('monitoring.monitoring-dashboard.cycle.' + step + '.title') }}</span
+                >
+                <span class="text-sm text-color-secondary">{{
+                  i18n.t('monitoring.monitoring-dashboard.cycle.' + step + '.text')
+                }}</span>
+              </div>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <dl class="flex flex-wrap align-items-baseline gap-4 m-0 pb-3 border-bottom-1 surface-border">
+        <div class="flex align-items-baseline gap-2">
+          <dd class="m-0 text-2xl font-semibold">{{ store.activeIncidents().length }}</dd>
+          <dt class="text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.kpis.active') }}</dt>
+        </div>
+        <div class="flex align-items-baseline gap-2">
+          <dd class="m-0 text-xl font-semibold text-red-600">{{ store.criticalIncidents().length }}</dd>
+          <dt class="text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.kpis.critical') }}</dt>
+        </div>
+        <div class="flex align-items-baseline gap-2">
+          <dd class="m-0 text-xl font-semibold">
+            {{ store.alertingDevices().length }} / {{ store.devices().length }}
+          </dd>
+          <dt class="text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.kpis.alerting') }}</dt>
+        </div>
+        <div class="flex align-items-baseline gap-2">
+          <dd class="m-0 text-xl font-semibold">{{ store.unreadNotifications().length }}</dd>
+          <dt class="text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.kpis.unread') }}</dt>
+        </div>
+      </dl>
+
+      <div class="grid">
+        <section class="col-12 lg:col-8 flex flex-column gap-3" aria-labelledby="devices-title">
+          <h2 id="devices-title" class="m-0 text-lg font-semibold">
+            {{ i18n.t('monitoring.monitoring-dashboard.devices') }}
+          </h2>
+          @if (!store.devices().length) {
+            <p class="m-0 text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.no-devices') }}</p>
+          }
+          <div class="grid">
+            @for (device of store.devices(); track device.id) {
+              <article class="col-12 md:col-6">
+                <div
+                  class="h-full flex flex-column gap-3 p-3 surface-card border-1 border-round-xl"
+                  [class.surface-border]="!device.alerting"
+                  [class.border-red-300]="device.alerting"
+                >
+                  <header class="flex align-items-start gap-2">
+                    <mat-icon class="text-primary" aria-hidden="true">{{ kindIcons[device.kind] }}</mat-icon>
+                    <div class="flex flex-column flex-1 min-w-0">
+                      <span class="font-semibold">{{ device.name }}</span>
+                      <span class="text-sm text-color-secondary">
+                        {{ i18n.t('monitoring.monitoring-terms.kinds.' + device.kind) }} · {{ target(device) }}
+                      </span>
+                    </div>
+                    <app-status-tag [value]="deviceState(device).label" [severity]="deviceState(device).severity" />
+                  </header>
+
+                  <div class="flex align-items-baseline justify-content-between gap-2">
+                    <span class="text-xl font-semibold">{{ lastReading(device) }}</span>
+                    <span class="text-sm text-color-secondary">{{ moment(device.lastReadingAt) }}</span>
+                  </div>
+                  <span class="text-sm text-color-secondary">{{ settings(device) }}</span>
+
+                  <div class="flex flex-column gap-2 pt-2 border-top-1 surface-border">
+                    <span class="text-sm font-medium">
+                      {{ i18n.t('monitoring.monitoring-dashboard.simulate') }}
+                      <span class="text-color-secondary font-normal">· {{ device.serialNumber }}</span>
+                    </span>
+                    @if (device.kind === 'smart-shelf') {
+                      <div class="flex align-items-center gap-2">
+                        <input
+                          type="number"
+                          min="0"
+                          class="w-6rem p-2 border-1 surface-border border-round"
+                          [attr.aria-label]="i18n.t('monitoring.monitoring-dashboard.units-on-shelf')"
+                          [value]="unitsFor(device)"
+                          (input)="setUnits(device, $any($event.target).valueAsNumber)"
+                        />
+                        <span class="text-sm text-color-secondary">{{
+                          i18n.t('monitoring.monitoring-dashboard.units-on-shelf')
+                        }}</span>
+                        <button
+                          mat-flat-button
+                          class="ml-auto"
+                          [disabled]="!device.active || store.sendingDeviceId() === device.id"
+                          (click)="weigh(device)"
+                        >
+                          <mat-icon>scale</mat-icon>
+                          {{ i18n.t('monitoring.monitoring-dashboard.weigh') }}
+                        </button>
+                      </div>
+                    } @else {
+                      <div class="flex flex-wrap gap-2">
+                        @for (preset of presets[device.kind]; track preset.key) {
+                          <button
+                            mat-stroked-button
+                            [disabled]="!device.active || store.sendingDeviceId() === device.id"
+                            (click)="send(device, preset)"
+                          >
+                            <mat-icon>{{ preset.icon }}</mat-icon>
+                            {{ i18n.t('monitoring.monitoring-dashboard.presets.' + preset.key) }}
+                          </button>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+
+        <section class="col-12 lg:col-4 flex flex-column gap-3" aria-labelledby="notifications-title">
+          <div class="flex align-items-center justify-content-between gap-2">
+            <h2 id="notifications-title" class="m-0 text-lg font-semibold">
+              {{ i18n.t('monitoring.monitoring-dashboard.notifications') }}
+            </h2>
+            @if (store.unreadNotifications().length) {
+              <button mat-button (click)="markAllAsRead()">
+                <mat-icon>done_all</mat-icon>
+                {{ i18n.t('monitoring.monitoring-dashboard.mark-all-read') }}
+              </button>
+            }
+          </div>
+          @if (!store.notifications().length) {
+            <p class="m-0 text-color-secondary">{{ i18n.t('monitoring.monitoring-dashboard.no-notifications') }}</p>
+          }
+          <ul class="list-none m-0 p-0 flex flex-column gap-2">
+            @for (notification of store.notifications().slice(0, 12); track notification.id) {
+              <li
+                class="flex flex-column gap-1 p-3 border-round-lg border-1 surface-border"
+                [class.surface-card]="notification.isRead"
+                [class.surface-100]="!notification.isRead"
+              >
+                <div class="flex align-items-center gap-2">
+                  <mat-icon class="text-base" [class.text-red-600]="notification.severity === 'critical'" aria-hidden="true">{{
+                    notification.kind === 'incident-resolved' ? 'task_alt' : 'notifications'
+                  }}</mat-icon>
+                  <span class="text-sm font-medium">{{
+                    i18n.t('monitoring.monitoring-terms.audiences.' + notification.audience)
+                  }}</span>
+                  <span class="ml-auto text-xs text-color-secondary">{{ moment(notification.createdAt) }}</span>
+                </div>
+                <span class="text-sm">{{ notificationText(notification) }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <section class="flex flex-column gap-3" aria-labelledby="incidents-title">
+        <div class="flex align-items-center justify-content-between gap-2">
+          <h2 id="incidents-title" class="m-0 text-lg font-semibold">
+            {{ i18n.t('monitoring.monitoring-dashboard.incidents') }}
+          </h2>
+          <button mat-button (click)="showResolved.set(!showResolved())">
+            <mat-icon>{{ showResolved() ? 'filter_alt' : 'history' }}</mat-icon>
+            {{
+              showResolved()
+                ? i18n.t('monitoring.monitoring-dashboard.only-active')
+                : i18n.t('monitoring.monitoring-dashboard.show-resolved')
+            }}
+          </button>
+        </div>
+        @if (!visibleIncidents().length) {
+          <div class="flex align-items-center gap-2 p-3 surface-card border-1 surface-border border-round-xl text-color-secondary">
+            <mat-icon aria-hidden="true">verified</mat-icon>
+            {{ i18n.t('monitoring.monitoring-dashboard.no-incidents') }}
+          </div>
+        }
+        <ul class="list-none m-0 p-0 flex flex-column gap-2">
+          @for (incident of visibleIncidents(); track incident.id) {
+            <li class="flex flex-column md:flex-row md:align-items-center gap-3 p-3 surface-card border-1 surface-border border-round-xl">
+              <div class="flex flex-column gap-1 flex-1 min-w-0">
+                <div class="flex flex-wrap align-items-center gap-2">
+                  <app-status-tag
+                    [value]="i18n.t('monitoring.monitoring-terms.severities.' + incident.severity)"
+                    [severity]="severity(incident)"
+                  />
+                  <span class="font-semibold">{{ incidentTitle(incident) }}</span>
+                  @if (incident.roomBlocked && incident.isActive) {
+                    <app-status-tag
+                      icon="block"
+                      [value]="i18n.t('monitoring.monitoring-dashboard.room-blocked')"
+                      severity="secondary"
+                    />
+                  }
+                </div>
+                <span class="text-sm text-color-secondary">
+                  {{ i18n.t('monitoring.monitoring-dashboard.opened', { moment: moment(incident.openedAt) }) }}
+                  · {{ i18n.t('monitoring.monitoring-dashboard.occurrences', { count: incident.occurrences }) }}
+                  @if (incident.resolvedAt) {
+                    ·
+                    {{
+                      i18n.t(
+                        incident.resolvedAutomatically
+                          ? 'monitoring.monitoring-dashboard.resolved-automatically'
+                          : 'monitoring.monitoring-dashboard.resolved-by-staff',
+                        { moment: moment(incident.resolvedAt) }
+                      )
+                    }}
+                  }
+                </span>
+                <span class="text-xs text-color-secondary" [matTooltip]="i18n.t('monitoring.monitoring-dashboard.sensor-detail')">{{
+                  incident.detail
+                }}</span>
+              </div>
+              <app-status-tag
+                [value]="i18n.t('monitoring.monitoring-terms.statuses.' + incident.status)"
+                [severity]="statusSeverity(incident)"
+              />
+              @if (incident.isActive) {
+                <div class="flex gap-2">
+                  @if (incident.status === 'open') {
+                    <button mat-stroked-button (click)="acknowledge(incident)">
+                      <mat-icon>engineering</mat-icon>
+                      {{ i18n.t('monitoring.monitoring-dashboard.acknowledge') }}
+                    </button>
+                  }
+                  <button mat-flat-button (click)="resolve(incident)">
+                    <mat-icon>task_alt</mat-icon>
+                    {{ i18n.t('monitoring.monitoring-dashboard.resolve') }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    </section>
+  </ng-template>
+</app-monitoring-layout>

@@ -1,0 +1,46 @@
+{
+  "room": "Habitación {number}",
+  "kinds": {
+    "room-climate": "Sensor de clima",
+    "water-leak": "Sensor de fugas",
+    "smart-shelf": "Estante inteligente"
+  },
+  "leak-states": {
+    "dry": "Seco",
+    "wet": "Agua detectada"
+  },
+  "shelf-reading": "{units} unidades ({grams} g)",
+  "comfort-range": "Rango de confort {min}–{max} °C, humedad hasta {humidity} %",
+  "leak-rule": "Cualquier presencia de agua es crítica",
+  "calibration": "{unit} g por unidad, {tare} g el estante vacío",
+  "device-states": {
+    "normal": "Normal",
+    "alerting": "Alerta",
+    "inactive": "Inactivo"
+  },
+  "titles": {
+    "water-leak": "Agua detectada en la habitación {room}",
+    "room-climate": "Clima fuera de rango en la habitación {room}",
+    "low-stock": "Stock bajo de {item}",
+    "out-of-stock": "Sin stock de {item}"
+  },
+  "severities": {
+    "warning": "Advertencia",
+    "critical": "Crítica"
+  },
+  "statuses": {
+    "open": "Abierta",
+    "acknowledged": "En atención",
+    "resolved": "Resuelta"
+  },
+  "audiences": {
+    "maintenance": "Mantenimiento",
+    "front-desk": "Recepción",
+    "storekeeper": "Almacén"
+  },
+  "notification-kinds": {
+    "incident-opened": "Nueva incidencia: {title}",
+    "incident-escalated": "Ahora es crítica: {title}",
+    "incident-resolved": "Resuelta: {title}"
+  }
+}

@@ -99,6 +99,11 @@ export class AppLayoutComponent {
       icon: 'lock',
       link: '/access-control',
     },
+    {
+      label: 'shared.app-layout.monitoring',
+      icon: 'sensors',
+      link: '/monitoring',
+    },
   ];
 
   protected readonly exactMatch: IsActiveMatchOptions = {

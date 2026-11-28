@@ -37,6 +37,13 @@ const workspaceRoutes: Routes = [
       ),
   },
   {
+    path: 'monitoring',
+    loadChildren: () =>
+      import('./monitoring/presentation/monitoring.routes').then(
+        (m) => m.monitoringRoutes,
+      ),
+  },
+  {
     path: 'bookings',
     loadChildren: () =>
       import('./bookings/presentation/bookings.routes').then(

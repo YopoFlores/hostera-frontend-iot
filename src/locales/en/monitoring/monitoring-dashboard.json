@@ -1,0 +1,61 @@
+{
+  "refresh": "Refresh",
+  "refresh-hint": "The dashboard also refreshes every 10 seconds",
+  "cycle": {
+    "sense": {
+      "title": "Sense",
+      "text": "IoT sensors in the rooms and the storage shelves send their readings, signed with their own key."
+    },
+    "analyze": {
+      "title": "Analyze",
+      "text": "The API applies the business rules of each device and raises a domain event when a value leaves its safe range."
+    },
+    "act": {
+      "title": "Act",
+      "text": "An incident opens, the right team is notified, a flooded room is taken out of sale and the stock is updated."
+    }
+  },
+  "kpis": {
+    "active": "active incidents",
+    "critical": "critical",
+    "alerting": "devices alerting",
+    "unread": "unread notifications"
+  },
+  "devices": "Devices",
+  "no-devices": "This property has no IoT devices yet.",
+  "simulate": "Simulate a reading",
+  "units-on-shelf": "units on the shelf",
+  "weigh": "Weigh",
+  "presets": {
+    "normal": "22 °C",
+    "hot": "29 °C",
+    "very-hot": "33 °C",
+    "humid": "Humidity 85 %",
+    "dry-air": "Humidity 50 %",
+    "dry": "Dry",
+    "wet": "Water"
+  },
+  "reading-sent": "Reading sent",
+  "incident-opened": "The API opened an incident and notified the team.",
+  "analyzed": "The API analyzed the reading.",
+  "reading-failed": "The reading could not be sent",
+  "notifications": "Notifications",
+  "no-notifications": "No notifications yet.",
+  "mark-all-read": "Mark all as read",
+  "incidents": "Incidents",
+  "show-resolved": "Show resolved",
+  "only-active": "Only active",
+  "no-incidents": "Everything is in order: no active incidents.",
+  "room-blocked": "Room out of sale",
+  "opened": "Opened {moment}",
+  "occurrences": "{count} readings | {count} reading | {count} readings",
+  "resolved-automatically": "closed by itself {moment}",
+  "resolved-by-staff": "resolved by the staff {moment}",
+  "sensor-detail": "Detail sent by the sensor",
+  "acknowledge": "Attend",
+  "resolve": "Resolve",
+  "resolution-note": "Resolved by the staff from Hostera",
+  "resolved": "Incident resolved",
+  "room-released": "The room is back on sale.",
+  "action-failed": "The action could not be completed"
+}
